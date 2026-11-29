@@ -21,15 +21,15 @@ let filter = "all",
   keyword = "";
 const samples = [
   {
-    filename: "pendulum.jpg",
-    transcription: "Απλό εκκρεμές\nΜικρές ταλαντώσεις\nT = 2π √(ℓ/g)\nΕτικέτες σχήματος: θ, ℓ, m.",
-    explanation: "Για μικρές γωνίες θ, η περίοδος Τ μιας πλήρους ταλάντωσης είναι δύο πι επί την τετραγωνική ρίζα του μήκους ℓ προς την επιτάχυνση της βαρύτητας g. Με μακρύτερο νήμα η ταλάντωση διαρκεί περισσότερο. Η μάζα m που φαίνεται στο σχήμα δεν εμφανίζεται στον τύπο.",
-    diagram: "Στα δεξιά του πίνακα, ένα νήμα κρέμεται από σταθερό σημείο στήριξης. Μια διακεκομμένη κατακόρυφη γραμμή δείχνει τη θέση ισορροπίας. Το νήμα αποκλίνει προς τα δεξιά και σχηματίζει γωνία θ με την κατακόρυφο. Το ℓ δηλώνει το μήκος του νήματος και το m τη μάζα στο κάτω άκρο του.",
-    simple_text: "Ένα βάρος κρέμεται από ένα νήμα.\nΑν το τραβήξεις λίγο στο πλάι και το αφήσεις, το βάρος κινείται πέρα δώθε.\nΟ χρόνος που χρειάζεται για να γυρίσει εκεί που ξεκίνησε λέγεται περίοδος.\nΌταν το νήμα είναι πιο μακρύ, αυτή η κίνηση διαρκεί περισσότερο.",
-    image: "pendulum",
-    subject: "Φυσική",
-    unit: "Ταλαντώσεις",
-    title: "Το απλό εκκρεμές",
+    filename: "networks.jpg",
+    transcription: "M → μήνυμα (bits)\nP → πακέτο (bits)\nH → επικεφαλίδα (bits)\nR → ρυθμός μετάδοσης (bit/s = bps)\nD → καθυστέρηση διάδοσης σε μία ζεύξη\nN → αριθμός ζεύξεων\nS = NP/R + ND + (ND + P/R)",
+    explanation: "Το P/R είναι ο χρόνος για να μεταδοθεί ένα πακέτο με ρυθμό R. Το D είναι ο χρόνος διάδοσης σε μία ζεύξη.",
+    diagram: "Οι πέντε κατακόρυφες γραμμές σημειώνονται με A, N₁, N₂, N₃ και B. Οι πλάγιες γραμμές δείχνουν τη διαδρομή της μετάδοσης ανάμεσα στις θέσεις.",
+    simple_text: "Ένα μήνυμα χωρίζεται σε μικρότερα κομμάτια που λέγονται πακέτα. Τα πακέτα περνούν από ενδιάμεσα σημεία στο δίκτυο. Στο σχήμα ξεκινούν από το A και φτάνουν στο B.",
+    image: "networks",
+    subject: "Δίκτυα υπολογιστών",
+    unit: "Χρόνος μετάδοσης και διάδοσης",
+    title: "Μετάδοση πακέτων σε δίκτυο",
     kind: "Φωτογραφία πίνακα",
     icon: "board",
   },
@@ -105,20 +105,22 @@ function sampleCards() {
 }
 function loginView() {
   const cameraLogin = location.hash === "#camera";
+  const featured = samples[0];
+  const excerpt = "P → πακέτο (bits) · R → ρυθμός μετάδοσης (bit/s)";
   main.innerHTML = `${cameraLogin ? "" : `<section class="intro-spread">
     <div class="intro-copy"><h1>Ο πίνακας,<br>με τον δικό σου <em>τρόπο.</em></h1>
       <p>Φωτογράφισε το μάθημα. Διάβασε τα γράμματα του πίνακα, άκουσε την εξήγηση και δοκίμασε όσα έμαθες με ένα κουίζ.</p>
       <div class="intro-actions"><button type="button" class="btn primary" data-open-example>${icon("book",18)} Μελέτη παραδείγματος</button>
       <button type="button" class="text-button" data-go-login>Σύνδεση</button></div>
     </div>
-    <figure class="lesson-demo"><figcaption><strong>Το απλό εκκρεμές</strong><span>Φυσική</span></figcaption>
-      <img src="/assets/pendulum-thumb.jpg" alt="Πίνακας με τον τύπο της περιόδου και ένα βάρος που κρέμεται από νήμα.">
+    <figure class="lesson-demo"><figcaption><strong>${esc(featured.title)}</strong><span>${esc(featured.subject)}</span></figcaption>
+      <img src="/assets/${featured.image}-thumb.jpg" alt="Πίνακας με σύμβολα μετάδοσης πακέτων αριστερά και διάγραμμα διαδρομής από A σε B δεξιά.">
       <div class="demo-reading"><div class="demo-controls" role="group" aria-label="Τρόπος ανάγνωσης παραδείγματος">
       <button type="button" data-demo-view="text" aria-pressed="true">Μεταγραφή</button>
       <button type="button" data-demo-view="simple" aria-pressed="false">Με απλά λόγια</button>
       <button type="button" data-demo-view="audio" aria-pressed="false">Ακρόαση</button></div>
-      <div data-demo-content aria-live="polite">Μικρές ταλαντώσεις <strong>T = 2π √(ℓ/g)</strong></div>
-      <audio hidden controls preload="none" aria-label="Ακρόαση εξήγησης εκκρεμούς" src="/assets/sample-audio/pendulum.wav"></audio>
+      <div data-demo-content aria-live="polite">${esc(excerpt)}</div>
+      <audio hidden controls preload="none" aria-label="Συνθετική εκφώνηση της εξήγησης" src="/assets/sample-audio/${featured.image}.wav"></audio>
       </div></figure></section>`}
     <div class="entry-layout"><section class="login-panel">${cameraLogin ? "<h1>Σύνδεση στην κάμερα</h1>" : "<h2>Σύνδεση</h2>"}
     <p>${cameraLogin ? "Χρησιμοποίησε τον ίδιο λογαριασμό με το laptop." : "Άνοιξε την προσωπική σου βιβλιοθήκη."}</p>
@@ -138,8 +140,8 @@ function loginView() {
       audio.hidden = mode !== "audio";
       if (audio.hidden) audio.pause();
       content.hidden = mode === "audio";
-      if (mode === "simple") content.textContent = samples[0].simple_text;
-      if (mode === "text") content.innerHTML = "Μικρές ταλαντώσεις <strong>T = 2π √(ℓ/g)</strong>";
+      if (mode === "simple") content.textContent = featured.simple_text;
+      if (mode === "text") content.textContent = excerpt;
     };
   }
   const form = main.querySelector("form"),

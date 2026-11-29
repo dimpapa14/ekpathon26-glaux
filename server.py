@@ -301,6 +301,9 @@ class Application:
 
         if not self.sample_manifest:
             return
+        for filename in self.sample_manifest.get("retired_samples", []):
+            db.execute("UPDATE notes SET sample=0, version=version+1 WHERE user_id=? AND filename=? AND sample=1",
+                       (user_id, filename))
         for course in self.sample_manifest["courses"]:
             if course.get("since", 1) <= previous_version:
                 continue

@@ -179,7 +179,7 @@ export async function mountReader(main, noteId, ctx) {
             <span class="reader-section-icon">${icon('headphones', 23)}</span>
             <h2 id="reader-listen-title" tabindex="-1">Ακρόαση σημείωσης<span id="speech-page"></span></h2>
           </div>
-          ${note.sample && ['pendulum.jpg', 'derivative.jpg'].includes(note.filename) ? `
+          ${note.sample && ['networks.jpg', 'derivative.jpg'].includes(note.filename) ? `
             <details ${canSpeak ? '' : 'open'}><summary>Αποθηκευμένη εκφώνηση της αρχικής εξήγησης</summary>
             <audio controls preload="none" aria-label="Ακρόαση έτοιμης εξήγησης" src="/assets/sample-audio/${note.filename.split('.')[0]}.wav"></audio></details>` : ''}
           <div class="reader-listen-controls" ${!canSpeak && note.sample ? 'hidden' : ''}>
