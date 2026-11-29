@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#075f72" />
+    <title>owlboard · Χώρος μελέτης</title>
+    <link rel="icon" href="/assets/owlboard-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/assets/temml/Temml-Local.css" />
+    <link rel="stylesheet" href="/reader.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Μετάβαση στο περιεχόμενο</a>
+    <header class="site-head">
+      <div class="shell topbar">
+        <a href="#library" class="brand" aria-label="owlboard, αρχική σελίδα"
+          ><span class="brand-owl" aria-hidden="true"></span><span
+            >owlboard</span
+          ></a
+        >
+        <span class="event-label">ΕΚΠΑthon 2026</span>
+        <div class="head-actions">
+          <button
+            class="access-trigger"
+            type="button"
+            id="prefs-button" aria-haspopup="dialog" aria-controls="modal"
+          ></button>
+          <button type="button" class="access-trigger" id="voice-command" aria-keyshortcuts="Alt+Shift+K" hidden>Φωνητική εντολή</button>
+          <div id="account"></div>
+        </div>
+      </div>
+    </header>
+    <main class="shell" id="content" tabindex="-1" aria-busy="true">
+      <p>Φόρτωση…</p>
+    </main>
+    <footer class="site-foot">
+      <div class="shell">
+        <span
+          ><strong>owlboard</strong><span class="foot-sep">/</span>Προσβάσιμος
+          χώρος μελέτης</span
+        ><span>ΕΚΠΑthon 2026</span>
+      </div>
+    </footer>
+    <button type="button" id="scroll-top" hidden aria-label="Στην κορυφή της σελίδας" title="Στην κορυφή της σελίδας">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+        <path d="M12 20V5m-7 7 7-7 7 7"/>
+      </svg>
+    </button>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
